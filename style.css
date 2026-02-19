@@ -1,0 +1,199 @@
+/* SilverE HordanG Janson5 - Chakra Spiritual Edition (Clean Version) */
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Quicksand:wght@300;500&display=swap');
+
+:root {
+    /* Colors */
+    --bg-void: #050505;
+    --text-aura: #e0e0e0;
+    --glass: rgba(255, 255, 255, 0.03);
+    --glass-heavy: rgba(255, 255, 255, 0.08);
+    --blur: blur(20px);
+    
+    /* Chakra Colors */
+    --c-mo: #ff4d4d; --c-di: #ff944d; --c-mi: #ffdb4d; 
+    --c-do: #4dff88; --c-fr: #4da6ff; --c-sa: #4d4dff; --c-so: #b34dff;
+}
+
+/* --- Base & Background --- */
+* { box-sizing: border-box; }
+
+body {
+    background-color: var(--bg-void);
+    color: var(--text-aura);
+    font-family: 'Quicksand', sans-serif;
+    margin: 0; padding: 15px;
+    display: flex; justify-content: center;
+    min-height: 100vh;
+}
+
+.video-background {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1;
+}
+
+#bg-video {
+    width: 100%; height: 100%; object-fit: cover;
+    filter: brightness(0.4) saturate(0.6) contrast(1.2);
+}
+
+.app-container { width: 100%; max-width: 450px; z-index: 1; transition: all 0.5s ease; }
+
+/* --- Typography & Header --- */
+header h1 { 
+    font-family: 'Cinzel', serif; text-align: center; 
+    letter-spacing: 8px; color: rgba(255,255,255,0.5); font-size: 1rem;
+}
+
+header::after {
+    content: "🧘"; display: block; text-align: center; 
+    font-size: 2rem; margin: 10px 0; filter: drop-shadow(0 0 10px white);
+}
+
+#current-date { 
+    font-family: 'Cinzel', serif; color: var(--text-aura);
+    font-size: 0.7rem; letter-spacing: 5px; text-transform: uppercase;
+    opacity: 0.6; margin-top: 5px; display: block; text-align: center; 
+    transition: all 0.5s ease; cursor: pointer;
+}
+
+#current-date:hover { opacity: 1; letter-spacing: 7px; text-shadow: 0 0 10px white; }
+
+/* --- Components --- */
+.progress-container { 
+    width: 100%; height: 2px; background: rgba(255,255,255,0.1); 
+    margin-bottom: 25px; border-radius: 10px; 
+}
+
+.progress-fill { 
+    height: 100%; background: linear-gradient(90deg, var(--c-mo), var(--c-so)); 
+    width: 0%; transition: width 1s ease;
+}
+
+.card {
+    background: var(--glass);
+    backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
+    margin-bottom: 20px; border-radius: 15px; padding: 15px;
+    transition: all 0.3s ease; border-left: 3px solid transparent;
+}
+
+.tag-header h3 { font-family: 'Cinzel', serif; margin: 0; font-size: 1.2rem; }
+
+.fokus-tag { 
+    color: rgba(255,255,255,0.4); font-size: 0.7rem; text-transform: uppercase; 
+    border: none; background: transparent; outline: none; width: 100%;
+}
+
+/* --- Form Elements --- */
+.exercise-item { display: flex; align-items: center; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+
+.exercise-name { 
+    background: transparent; border: none; color: white; flex: 1; 
+    font-family: 'Quicksand', sans-serif; font-size: 1rem; outline: none;
+}
+
+.weight-input {
+    background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1);
+    color: white; border-radius: 5px; padding: 5px; width: 70px; text-align: center;
+}
+
+.btn-add-exercise, .btn-sport-link {
+    background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255,255,255,0.1);
+    color: var(--text-aura); width: 100%; padding: 10px; margin-top: 10px;
+    border-radius: 10px; cursor: pointer; font-size: 0.7rem; 
+    letter-spacing: 2px; text-transform: uppercase; transition: all 0.3s ease;
+}
+
+.btn-sport-link { display: flex; align-items: center; justify-content: center; gap: 10px; text-decoration: none; font-family: 'Cinzel', serif; }
+.btn-sport-link::before { content: "⚡"; }
+
+.btn-add-exercise:hover, .btn-sport-link:hover { background: var(--glass-heavy); border-color: white; }
+
+/* --- Active State & Chakra Colors --- */
+#card-mo { border-left-color: var(--c-mo); } #card-di { border-left-color: var(--c-di); }
+#card-mi { border-left-color: var(--c-mi); } #card-do { border-left-color: var(--c-do); }
+#card-fr { border-left-color: var(--c-fr); } #card-sa { border-left-color: var(--c-sa); }
+#card-so { border-left-color: var(--c-so); }
+
+.card-active {
+    background: var(--glass-heavy) !important;
+    border-left-width: 5px !important;
+    animation: chakra-pulse 4s infinite ease-in-out;
+}
+
+#card-mo.card-active { --glow: var(--c-mo); } #card-di.card-active { --glow: var(--c-di); }
+#card-mi.card-active { --glow: var(--c-mi); } #card-do.card-active { --glow: var(--c-do); }
+#card-fr.card-active { --glow: var(--c-fr); } #card-sa.card-active { --glow: var(--c-sa); }
+#card-so.card-active { --glow: var(--c-so); }
+
+@keyframes chakra-pulse {
+    0%, 100% { box-shadow: -10px 0 20px var(--glow); transform: scale(1); }
+    50% { box-shadow: -20px 0 40px var(--glow); transform: scale(1.01); }
+}
+
+/* --- Focus Mode & Toggles --- */
+.fokus-toggle {
+    position: fixed; top: 20px; right: 20px; z-index: 2000;
+    background: var(--glass); backdrop-filter: var(--blur);
+    border: 1px solid rgba(255,255,255,0.2); color: white;
+    padding: 10px; border-radius: 50%; cursor: pointer;
+    font-size: 1.2rem; box-shadow: 0 0 15px rgba(255,255,255,0.1);
+}
+
+body.fokus-aktiv .card:not(.card-active), 
+body.fokus-aktiv header, 
+body.fokus-aktiv .progress-container,
+body.fokus-aktiv #countdown-timer { display: none !important; }
+
+body.fokus-aktiv .app-container { max-width: 100%; padding-top: 50px; }
+body.fokus-aktiv .card-active { transform: scale(1.05); border-left-width: 8px !important; }
+/* Fokus-Modus Style - Optimiert für Mobile */
+body.fokus-aktiv {
+    padding: 10px; /* Weniger Padding für mehr Platz auf dem Screen */
+    display: flex;
+    align-items: center; /* Zentriert die Karte vertikal, falls gewünscht */
+}
+
+body.fokus-aktiv .card:not(.card-active), 
+body.fokus-aktiv header, 
+body.fokus-aktiv .progress-container,
+body.fokus-aktiv #countdown-timer {
+    display: none !important;
+}
+
+body.fokus-aktiv .app-container {
+    max-width: 100%;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+body.fokus-aktiv .card-active {
+    transform: scale(1); /* Auf dem Handy lieber kein Scale, um Ränder nicht zu sprengen */
+    border-left-width: 8px !important;
+    background: rgba(255, 255, 255, 0.15);
+    width: 100%;
+    margin-bottom: 0;
+    box-shadow: 0 0 40px var(--glow); /* Verstärkter Glow für den Fokus-Vibe */
+}
+
+/* Der Fokus-Umschalter (Auge) - Besser erreichbar auf Mobile */
+.fokus-toggle {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    z-index: 2000;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: var(--blur);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: white;
+    width: 45px;  /* Feste Größe für Touch-Bedienung */
+    height: 45px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.4rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+}

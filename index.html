@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    
+    <title>SilverE - Chakra Life</title>
+    
+    <link rel="manifest" href="manifest.json">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SilverE">
+    <link rel="apple-touch-icon" href="icon.png">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <button class="fokus-toggle" onclick="toggleFokus()" title="Fokus Modus">👁️</button>
+
+    <div class="video-background">
+        <video autoplay muted loop playsinline id="bg-video">
+            <source src="background.mp4" type="video/mp4">
+            Dein Browser unterstützt das Hintergrundvideo nicht.
+        </video>
+    </div>
+
+    <div class="app-container">
+        <header>
+            <h1>Wochenstruktur</h1>
+            <p id="current-date"></p>
+        </header>
+        
+        <div id="main-list"></div>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
